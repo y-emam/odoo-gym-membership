@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="gym_plan_view_list" model="ir.ui.view">
+        <field name="name">gym.plan.list</field>
+        <field name="model">gym.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="duration_months"/>
+                <field name="weekly_class_limit"/>
+                <field name="price"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="gym_plan_view_form" model="ir.ui.view">
+        <field name="name">gym.plan.form</field>
+        <field name="model">gym.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_memberships" type="object" class="oe_stat_button" icon="fa-id-card">
+                            <field name="membership_count" widget="statinfo" string="Active Members"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Monthly"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="duration_months"/>
+                            <field name="weekly_class_limit"/>
+                        </group>
+                        <group>
+                            <field name="price"/>
+                            <field name="currency_id" invisible="True"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="True"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What's included in this plan..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="gym_plan_action" model="ir.actions.act_window">
+        <field name="name">Plans</field>
+        <field name="res_model">gym.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first membership plan</p>
+            <p>A plan sets the duration, the price and how many classes a member can book per week.</p>
+        </field>
+    </record>
+</odoo>

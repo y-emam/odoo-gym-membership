@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="plan_monthly" model="gym.plan">
+        <field name="name">Monthly</field>
+        <field name="sequence">1</field>
+        <field name="duration_months">1</field>
+        <field name="price">40</field>
+        <field name="weekly_class_limit">2</field>
+    </record>
+    <record id="plan_quarterly" model="gym.plan">
+        <field name="name">Quarterly</field>
+        <field name="sequence">2</field>
+        <field name="duration_months">3</field>
+        <field name="price">105</field>
+        <field name="weekly_class_limit">4</field>
+    </record>
+    <record id="plan_yearly" model="gym.plan">
+        <field name="name">Yearly Unlimited</field>
+        <field name="sequence">3</field>
+        <field name="duration_months">12</field>
+        <field name="price">360</field>
+        <field name="weekly_class_limit">0</field>
+    </record>
+
+    <record id="membership_demo_1" model="gym.membership">
+        <field name="partner_id" ref="base.res_partner_address_1"/>
+        <field name="plan_id" ref="plan_quarterly"/>
+        <field name="start_date" eval="DateTime.today().strftime('%Y-%m-01')"/>
+        <field name="state">active</field>
+    </record>
+    <record id="membership_demo_2" model="gym.membership">
+        <field name="partner_id" ref="base.res_partner_address_2"/>
+        <field name="plan_id" ref="plan_monthly"/>
+        <field name="start_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+        <field name="state">active</field>
+    </record>
+
+    <!-- classes are spread over next Monday to Friday -->
+    <record id="class_demo_hiit" model="gym.class">
+        <field name="name">HIIT</field>
+        <field name="coach_id" ref="base.user_admin"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=7 - DateTime.today().weekday() + 0, hour=8, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="capacity">12</field>
+        <field name="location">Studio A</field>
+    </record>
+    <record id="class_demo_yoga" model="gym.class">
+        <field name="name">Yoga</field>
+        <field name="coach_id" ref="base.user_demo"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=7 - DateTime.today().weekday() + 0, hour=18, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.5</field>
+        <field name="capacity">20</field>
+        <field name="location">Studio B</field>
+    </record>
+    <record id="class_demo_spin" model="gym.class">
+        <field name="name">Spinning</field>
+        <field name="coach_id" ref="base.user_admin"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=7 - DateTime.today().weekday() + 1, hour=7, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">0.75</field>
+        <field name="capacity">16</field>
+        <field name="location">Bike Room</field>
+    </record>
+    <record id="class_demo_strength" model="gym.class">
+        <field name="name">Strength Basics</field>
+        <field name="coach_id" ref="base.user_demo"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=7 - DateTime.today().weekday() + 1, hour=19, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="capacity">10</field>
+        <field name="location">Free Weights</field>
+    </record>
+    <record id="class_demo_hiit_2" model="gym.class">
+        <field name="name">HIIT</field>
+        <field name="coach_id" ref="base.user_admin"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=7 - DateTime.today().weekday() + 2, hour=8, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="capacity">12</field>
+        <field name="location">Studio A</field>
+    </record>
+    <record id="class_demo_pilates" model="gym.class">
+        <field name="name">Pilates</field>
+        <field name="coach_id" ref="base.user_demo"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=7 - DateTime.today().weekday() + 3, hour=17, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="capacity">14</field>
+        <field name="location">Studio B</field>
+    </record>
+    <record id="class_demo_boxing" model="gym.class">
+        <field name="name">Boxing</field>
+        <field name="coach_id" ref="base.user_admin"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=7 - DateTime.today().weekday() + 4, hour=19, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="capacity">12</field>
+        <field name="location">Studio A</field>
+    </record>
+
+    <record id="membership_demo_3" model="gym.membership">
+        <field name="partner_id" ref="base.res_partner_address_3"/>
+        <field name="plan_id" ref="plan_yearly"/>
+        <field name="start_date" eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="state">active</field>
+    </record>
+    <record id="membership_demo_4" model="gym.membership">
+        <field name="partner_id" ref="base.res_partner_address_4"/>
+        <field name="plan_id" ref="plan_monthly"/>
+        <field name="start_date" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="booking_demo_1" model="gym.booking">
+        <field name="class_id" ref="class_demo_hiit"/>
+        <field name="membership_id" ref="membership_demo_1"/>
+    </record>
+    <record id="booking_demo_2" model="gym.booking">
+        <field name="class_id" ref="class_demo_hiit"/>
+        <field name="membership_id" ref="membership_demo_3"/>
+    </record>
+    <record id="booking_demo_3" model="gym.booking">
+        <field name="class_id" ref="class_demo_yoga"/>
+        <field name="membership_id" ref="membership_demo_2"/>
+    </record>
+    <record id="booking_demo_4" model="gym.booking">
+        <field name="class_id" ref="class_demo_spin"/>
+        <field name="membership_id" ref="membership_demo_3"/>
+    </record>
+</odoo>

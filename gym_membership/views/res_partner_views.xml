@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_gym" model="ir.ui.view">
+        <field name="name">res.partner.form.gym</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_gym_memberships" type="object" class="oe_stat_button" icon="fa-id-card" groups="gym_membership.group_gym_user">
+                    <field name="is_gym_member" invisible="True" groups="gym_membership.group_gym_user"/>
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Gym</span>
+                        <span class="o_stat_text" invisible="not is_gym_member">Member</span>
+                        <span class="o_stat_text" invisible="is_gym_member">No membership</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <record id="res_partner_view_search_gym" model="ir.ui.view">
+        <field name="name">res.partner.search.gym</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter name="filter_gym_member" string="Gym Members" domain="[('is_gym_member', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

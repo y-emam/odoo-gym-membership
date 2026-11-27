@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="gym_booking_view_list" model="ir.ui.view">
+        <field name="name">gym.booking.list</field>
+        <field name="model">gym.booking</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="class_start"/>
+                <field name="class_id"/>
+                <field name="partner_id"/>
+                <field name="membership_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'attended'"
+                       decoration-info="state == 'booked'"
+                       decoration-danger="state == 'no_show'"/>
+                <button name="action_attend" type="object" string="Attended" icon="fa-check" invisible="state != 'booked'"/>
+                <button name="action_cancel" type="object" string="Cancel" icon="fa-times" invisible="state != 'booked'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="gym_booking_view_form" model="ir.ui.view">
+        <field name="name">gym.booking.form</field>
+        <field name="model">gym.booking</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_attend" type="object" string="Mark Attended" class="btn-primary" invisible="state != 'booked'"/>
+                    <button name="action_cancel" type="object" string="Cancel Booking" invisible="state != 'booked'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="booked,attended"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="class_id" domain="[('state', '=', 'scheduled')]" options="{'no_create': True}"/>
+                            <field name="class_start"/>
+                        </group>
+                        <group>
+                            <field name="membership_id" options="{'no_create': True}"/>
+                            <field name="partner_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="gym_booking_view_search" model="ir.ui.view">
+        <field name="name">gym.booking.search</field>
+        <field name="model">gym.booking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="class_id"/>
+                <filter name="filter_booked" string="Booked" domain="[('state', '=', 'booked')]"/>
+                <filter name="filter_no_show" string="No Show" domain="[('state', '=', 'no_show')]"/>
+                <group>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_member" string="Member" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="gym_booking_action" model="ir.actions.act_window">
+        <field name="name">Bookings</field>
+        <field name="res_model">gym.booking</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="gym_menu_root" name="Gym" sequence="45"
+              web_icon="gym_membership,static/description/icon.png"
+              groups="group_gym_user"/>
+
+    <menuitem id="gym_menu_classes" name="Classes" parent="gym_menu_root" action="gym_class_action" sequence="10"/>
+    <menuitem id="gym_menu_memberships" name="Memberships" parent="gym_menu_root" action="gym_membership_action" sequence="20"/>
+    <menuitem id="gym_menu_bookings" name="Bookings" parent="gym_menu_root" action="gym_booking_action" sequence="30"/>
+
+    <menuitem id="gym_menu_config" name="Configuration" parent="gym_menu_root" sequence="100" groups="group_gym_manager"/>
+    <menuitem id="gym_menu_plans" name="Plans" parent="gym_menu_config" action="gym_plan_action" sequence="10"/>
+</odoo>
